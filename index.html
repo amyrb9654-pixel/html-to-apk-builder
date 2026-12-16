@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML TO APK</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101522;color:white;
+ font-family:Arial,sans-serif;padding:20px
+}
+.container{max-width:480px;margin:30px auto}
+h1{text-align:center;color:#42a5ff}
+.sub{text-align:center;color:#aaa}
+.card{
+ background:#1b2638;padding:18px;
+ border-radius:15px;margin:18px 0
+}
+label{display:block;margin-bottom:10px}
+input{
+ width:100%;padding:14px;border-radius:9px;
+ border:1px solid #46546b;background:#101522;
+ color:white;margin-bottom:12px
+}
+.upload{
+ border:2px dashed #438cff;text-align:center;
+ padding:25px;border-radius:12px
+}
+button{
+ width:100%;padding:16px;border:0;
+ border-radius:10px;background:#1684ff;
+ color:white;font-size:17px;font-weight:bold;
+ margin-top:15px
+}
+button:disabled{opacity:.5}
+#status{text-align:center;color:#8dbdff;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>HTML TO APK</h1>
+<p class="sub">حوّل ملفات HTML إلى تطبيقات Android</p>
+
+<div class="card">
+<label>اسم التطبيق</label>
+<input id="appName" placeholder="اكتب اسم تطبيقك">
+
+<label>أيقونة التطبيق</label>
+<input id="appIcon" type="file" accept="image/png,image/jpeg">
+
+<label>ملف HTML</label>
+<div class="upload">
+<input id="htmlFile" type="file" accept=".html,.htm,text/html">
+</div>
+
+<button id="convert">تحويل إلى APK</button>
+<p id="status">جاهز لاستقبال الملفات</p>
+</div>
+</div>
+
+<script>
+const convert=document.getElementById("convert");
+convert.onclick=()=>{
+ const name=document.getElementById("appName").value.trim();
+ const html=document.getElementById("htmlFile").files[0];
+ const icon=document.getElementById("appIcon").files[0];
+ const status=document.getElementById("status");
+
+ if(!name){status.textContent="اكتب اسم التطبيق أولاً";return;}
+ if(!html){status.textContent="اختر ملف HTML أولاً";return;}
+ if(icon && !["image/png","image/jpeg"].includes(icon.type)){
+ status.textContent="اختر صورة PNG أو JPG";return;
+ }
+
+ status.textContent="تم اختيار الملفات بنجاح. نحتاج ربط خادم البناء لإنتاج APK.";
+};
+</script>
+</body>
+</html>
